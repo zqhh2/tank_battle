@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>坦克大战 · 主页面</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__title">坦克大战</div>
+          <div class="brand__sub">网页版 · 即开即玩</div>
+        </div>
+        <div class="hud">
+          <a class="btn btn--primary" href="./game.html">开始游戏</a>
+          <button class="btn" id="howBtn" type="button">玩法说明</button>
+          <button class="btn" id="exitBtn" type="button">退出</button>
+        </div>
+      </header>
+
+      <main class="stage stage--home">
+        <div class="home">
+          <div class="home__hero">
+            <div class="home__title">经典坦克大战，Web 版重制</div>
+            <div class="home__desc">
+              砖墙可打碎、钢墙反弹、道具掉落、敌方 AI 走位射击、关卡推进。<br />
+              建议使用 Chrome / Edge 打开。
+            </div>
+            <div class="home__actions">
+              <a class="btn btn--primary" href="./game.html">开始游戏</a>
+              <button class="btn" id="howBtn2" type="button">查看操作</button>
+            </div>
+          </div>
+
+          <div class="home__cards">
+            <div class="card">
+              <div class="card__title">操作</div>
+              <div class="card__body">
+                <div>移动：WASD / 方向键</div>
+                <div>射击：空格</div>
+                <div>冲刺：Shift（有冷却）</div>
+                <div>暂停：P / ESC</div>
+                <div>重开：R</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__title">地形</div>
+              <div class="card__body">
+                <div>砖墙：可被子弹打碎</div>
+                <div>钢墙：子弹会反弹（默认 1 次）</div>
+                <div>草丛：视觉遮挡</div>
+                <div>水面：挡坦克，子弹穿过</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__title">道具</div>
+              <div class="card__body">
+                <div>修理包：+HP</div>
+                <div>护盾：短暂无敌</div>
+                <div>火力：射速/伤害提升</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlay" id="overlay" hidden>
+          <div class="overlay__card">
+            <div class="overlay__title">玩法说明</div>
+            <div class="overlay__desc">
+              - 移动：WASD / 方向键<br />
+              - 射击：空格<br />
+              - 冲刺：Shift（有冷却）<br />
+              - 暂停/继续：P / ESC<br />
+              - 重开：R（在游戏页）<br />
+              <br />
+              退出：主页面点击“退出”，或游戏页点击“退出”回到主页面。
+            </div>
+            <div class="overlay__actions">
+              <button class="btn btn--primary" id="closeOverlayBtn" type="button">知道了</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__hint">提示：浏览器一般不允许网页直接关闭标签页，“退出”会返回主页面或尝试关闭（仅在允许时生效）。</div>
+      </footer>
+    </div>
+
+    <script>
+      const overlay = document.getElementById("overlay");
+      const howBtn = document.getElementById("howBtn");
+      const howBtn2 = document.getElementById("howBtn2");
+      const closeOverlayBtn = document.getElementById("closeOverlayBtn");
+      const exitBtn = document.getElementById("exitBtn");
+
+      function openHow() {
+        overlay.hidden = false;
+      }
+      function closeHow() {
+        overlay.hidden = true;
+      }
+
+      howBtn.addEventListener("click", openHow);
+      howBtn2.addEventListener("click", openHow);
+      closeOverlayBtn.addEventListener("click", closeHow);
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeHow();
+      });
+
+      exitBtn.addEventListener("click", () => {
+        // Browsers may block window.close() unless opened by script.
+        window.close();
+        // Fallback: navigate to a blank page (acts like "exit")
+        setTimeout(() => {
+          if (!document.hidden) window.location.href = "about:blank";
+        }, 120);
+      });
+    </script>
+  </body>
+</html>

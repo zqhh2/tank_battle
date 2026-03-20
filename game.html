@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>坦克大战 · 游戏</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__title">坦克大战</div>
+          <div class="brand__sub">WASD/方向键移动 · 空格射击 · Shift 冲刺 · R 重开</div>
+        </div>
+        <div class="hud">
+          <div class="hud__item">
+            <div class="hud__label">HP</div>
+            <div class="hud__value" id="hpText">—</div>
+          </div>
+          <div class="hud__item">
+            <div class="hud__label">得分</div>
+            <div class="hud__value" id="scoreText">0</div>
+          </div>
+          <div class="hud__item">
+            <div class="hud__label">关卡</div>
+            <div class="hud__value" id="waveText">1</div>
+          </div>
+          <button class="btn" id="pauseBtn" type="button">暂停</button>
+          <button class="btn" id="exitBtn" type="button">退出</button>
+          <button class="btn btn--primary" id="restartBtn" type="button">重新开始</button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <canvas id="game" width="960" height="600" aria-label="Tank Battle Game"></canvas>
+        <div class="overlay" id="overlay" hidden>
+          <div class="overlay__card">
+            <div class="overlay__title" id="overlayTitle">游戏结束</div>
+            <div class="overlay__desc" id="overlayDesc">按 R 或点击按钮重新开始</div>
+            <div class="overlay__actions">
+              <button class="btn btn--primary" id="overlayRestartBtn" type="button">重新开始</button>
+              <button class="btn" id="overlayCloseBtn" type="button">继续</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__hint">小贴士：子弹可反弹 1 次；敌人会尝试绕开障碍并保持距离射击。</div>
+      </footer>
+    </div>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
